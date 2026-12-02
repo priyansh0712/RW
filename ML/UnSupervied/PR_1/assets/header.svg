@@ -1,0 +1,164 @@
+<svg width="800" height="220" viewBox="0 0 800 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap');
+
+      .title {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 800;
+        font-size: 29px;
+        fill: url(#title-grad);
+        animation: text-pulse 4s ease-in-out infinite;
+      }
+
+      .subtitle-top {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+        letter-spacing: 2px;
+        fill: #10b981;
+        animation: fade-in 1.5s ease-out forwards;
+      }
+
+      .subtitle-bottom {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 400;
+        font-size: 14.5px;
+        fill: #475569;
+        animation: slide-up 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .grid-line {
+        stroke: #e2e8f0;
+        stroke-dasharray: 4 4;
+        opacity: 0.5;
+      }
+
+      .axis-line {
+        stroke: #94a3b8;
+        stroke-width: 1.5;
+      }
+
+      .cluster-ring {
+        fill: none;
+        stroke-width: 1.5;
+        stroke-dasharray: 4 3;
+        opacity: 0.7;
+      }
+
+      .badge {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 9.5px;
+        font-weight: 700;
+        fill: #ffffff;
+      }
+
+      .badge-bg {
+        fill: #064e3b;
+        rx: 10px;
+        animation: fade-in 1s ease-out 1.6s forwards;
+        opacity: 0;
+      }
+
+      .badge-text {
+        animation: fade-in 1s ease-out 1.6s forwards;
+        opacity: 0;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .subtitle-bottom { fill: #94a3b8; }
+        .grid-line { stroke: #1e293b; }
+        .axis-line { stroke: #475569; }
+        .badge-bg { fill: #022c22; }
+      }
+
+      @keyframes fade-in { to { opacity: 1; } }
+      @keyframes slide-up {
+        from { transform: translateY(15px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      @keyframes text-pulse {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.2)); }
+        50% { filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.4)); }
+      }
+    </style>
+
+    <linearGradient id="title-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="45%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Visual Area: 5-Cluster Customer Segmentation Plot -->
+  <g id="cluster-chart" transform="translate(22, 20)">
+    <line x1="15" y1="35" x2="200" y2="35" class="grid-line" />
+    <line x1="15" y1="75" x2="200" y2="75" class="grid-line" />
+    <line x1="15" y1="115" x2="200" y2="115" class="grid-line" />
+    <line x1="15" y1="155" x2="200" y2="155" class="grid-line" />
+
+    <line x1="15" y1="10" x2="15" y2="175" class="axis-line" />
+    <line x1="15" y1="175" x2="205" y2="175" class="axis-line" />
+
+    <!-- Cluster 1: Low Income, High Spend (Top-Left) -->
+    <circle cx="52" cy="44" r="22" class="cluster-ring" stroke="#f59e0b" />
+    <circle cx="44" cy="39" r="3.5" fill="#f59e0b" />
+    <circle cx="58" cy="36" r="3.5" fill="#f59e0b" />
+    <circle cx="50" cy="51" r="3.5" fill="#f59e0b" />
+    <circle cx="60" cy="48" r="3.5" fill="#f59e0b" />
+
+    <!-- Cluster 2: High Income, High Spend (Top-Right) -->
+    <circle cx="166" cy="42" r="24" class="cluster-ring" stroke="#10b981" />
+    <circle cx="156" cy="36" r="3.8" fill="#10b981" />
+    <circle cx="172" cy="34" r="3.8" fill="#10b981" />
+    <circle cx="164" cy="47" r="3.8" fill="#10b981" />
+    <circle cx="176" cy="49" r="3.8" fill="#10b981" />
+
+    <!-- Cluster 3: Average Income, Average Spend (Center) -->
+    <circle cx="110" cy="95" r="26" class="cluster-ring" stroke="#6366f1" />
+    <circle cx="101" cy="90" r="3.5" fill="#6366f1" />
+    <circle cx="114" cy="88" r="3.5" fill="#6366f1" />
+    <circle cx="108" cy="102" r="3.5" fill="#6366f1" />
+    <circle cx="121" cy="99" r="3.5" fill="#6366f1" />
+    <circle cx="98" cy="101" r="3.5" fill="#6366f1" />
+
+    <!-- Cluster 4: Low Income, Low Spend (Bottom-Left) -->
+    <circle cx="52" cy="144" r="22" class="cluster-ring" stroke="#3b82f6" />
+    <circle cx="45" cy="139" r="3.5" fill="#3b82f6" />
+    <circle cx="59" cy="141" r="3.5" fill="#3b82f6" />
+    <circle cx="51" cy="152" r="3.5" fill="#3b82f6" />
+
+    <!-- Cluster 5: High Income, Low Spend (Bottom-Right) -->
+    <circle cx="166" cy="144" r="23" class="cluster-ring" stroke="#ec4899" />
+    <circle cx="157" cy="138" r="3.5" fill="#ec4899" />
+    <circle cx="172" cy="140" r="3.5" fill="#ec4899" />
+    <circle cx="165" cy="152" r="3.5" fill="#ec4899" />
+
+    <!-- Centroid X markers -->
+    <path d="M49 41 L55 47 M55 41 L49 47" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+    <path d="M163 39 L169 45 M169 39 L163 45" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+    <path d="M107 92 L113 98 M113 92 L107 98" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+    <path d="M49 141 L55 147 M55 141 L49 147" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+    <path d="M163 141 L169 147 M169 141 L163 147" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- Typography Content -->
+  <g id="text-content">
+    <text x="250" y="54" class="subtitle-top">UNSUPERVISED MACHINE LEARNING · PRACTICAL 1</text>
+    <text x="250" y="100" class="title">Mall Customer Segmentation</text>
+    <text x="250" y="136" class="subtitle-bottom">K-Means, Agglomerative Hierarchical (Ward) &amp; Density-Based DBSCAN</text>
+
+    <!-- Tech pills/badges -->
+    <rect x="250" y="166" width="112" height="22" class="badge-bg" />
+    <text x="306" y="181" text-anchor="middle" class="badge badge-text">UNSUPERVISED ML</text>
+
+    <rect x="370" y="166" width="84" height="22" class="badge-bg" />
+    <text x="412" y="181" text-anchor="middle" class="badge badge-text">K-MEANS (k=5)</text>
+
+    <rect x="462" y="166" width="108" height="22" class="badge-bg" />
+    <text x="516" y="181" text-anchor="middle" class="badge badge-text">HIERARCHICAL</text>
+
+    <rect x="578" y="166" width="76" height="22" class="badge-bg" />
+    <text x="616" y="181" text-anchor="middle" class="badge badge-text">DBSCAN</text>
+  </g>
+</svg>

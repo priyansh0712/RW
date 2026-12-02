@@ -1,0 +1,66 @@
+<svg width="800" height="200" viewBox="0 0 800 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap');
+      .panel-bg { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.5; rx: 12px; }
+      .panel-title { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1px; fill: #475569; }
+      .label-text { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 13.5px; fill: #0f172a; }
+      .sub-text { font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 11px; fill: #475569; }
+      .math-text { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; fill: #1e1b4b; }
+      .box-input { fill: #ecfdf5; stroke: #10b981; stroke-width: 1.5; rx: 8px; }
+      .box-scale { fill: #eff6ff; stroke: #3b82f6; stroke-width: 1.5; rx: 8px; }
+      .box-model { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.5; rx: 8px; }
+      .box-output { fill: #fff7ed; stroke: #f59e0b; stroke-width: 1.5; rx: 8px; }
+      .arrow { stroke: #64748b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      @media (prefers-color-scheme: dark) {
+        .panel-bg { fill: #0f172a; stroke: #1e293b; }
+        .panel-title { fill: #94a3b8; }
+        .label-text { fill: #f8fafc; }
+        .sub-text { fill: #94a3b8; }
+        .math-text { fill: #ffffff; }
+        .box-input { fill: #064e3b; stroke: #10b981; }
+        .box-scale { fill: #172554; stroke: #3b82f6; }
+        .box-model { fill: #1e1b4b; stroke: #6366f1; }
+        .box-output { fill: #451a03; stroke: #f59e0b; }
+        .arrow { stroke: #94a3b8; }
+      }
+    </style>
+  </defs>
+  <rect width="800" height="200" class="panel-bg" />
+  <g transform="translate(24, 20)">
+    <text x="0" y="14" class="panel-title">UNSUPERVISED SEGMENTATION WORKFLOW</text>
+    <text x="0" y="34" class="label-text">Discovering Hidden Customer Personas Without Labels (No Target y)</text>
+
+    <rect x="0" y="54" width="160" height="82" class="box-input" />
+    <text x="80" y="78" text-anchor="middle" class="label-text">Unlabeled Data (X)</text>
+    <text x="80" y="98" text-anchor="middle" class="sub-text">200 Mall Customers</text>
+    <text x="80" y="115" text-anchor="middle" class="sub-text">Income &amp; Spending Score</text>
+
+    <line x1="165" y1="95" x2="195" y2="95" class="arrow" />
+    <polyline points="189,89 195,95 189,101" class="arrow" fill="none" />
+
+    <rect x="200" y="54" width="160" height="82" class="box-scale" />
+    <text x="280" y="78" text-anchor="middle" class="label-text">StandardScaler</text>
+    <text x="280" y="98" text-anchor="middle" class="sub-text">Zero Mean, Unit Var</text>
+    <text x="280" y="116" text-anchor="middle" class="math-text">z = (x - μ) / σ</text>
+
+    <line x1="365" y1="95" x2="395" y2="95" class="arrow" />
+    <polyline points="389,89 395,95 389,101" class="arrow" fill="none" />
+
+    <rect x="400" y="54" width="170" height="82" class="box-model" />
+    <text x="485" y="78" text-anchor="middle" class="label-text">Clustering Engines</text>
+    <text x="485" y="98" text-anchor="middle" class="sub-text">K-Means · Ward · DBSCAN</text>
+    <text x="485" y="116" text-anchor="middle" class="math-text">Euclidean / Density</text>
+
+    <line x1="575" y1="95" x2="605" y2="95" class="arrow" />
+    <polyline points="599,89 605,95 599,101" class="arrow" fill="none" />
+
+    <rect x="610" y="54" width="142" height="82" class="box-output" />
+    <text x="681" y="78" text-anchor="middle" class="label-text">Segments (C)</text>
+    <text x="681" y="98" text-anchor="middle" class="sub-text">5 Persona Groups</text>
+    <text x="681" y="115" text-anchor="middle" class="sub-text">+ Outlier Noise (-1)</text>
+
+    <path d="M 681 140 V 160 H 485 V 140" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+    <text x="583" y="157" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#10b981; font-family:'Space Grotesk',sans-serif;">VALIDATION: SILHOUETTE SCORE (0.555)</text>
+  </g>
+</svg>
